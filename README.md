@@ -1,6 +1,6 @@
 # otel-lab
 
-Песочница чтобы понять OpenTelemetry + Grafana руками. Ничего из batele не трогает.
+Песочница чтобы понять OpenTelemetry + Grafana руками
 
 ## Что внутри
 
