@@ -37,6 +37,20 @@ const SOURCES = ['CLIENT_APP', 'QR_MENU', 'VENDOR'];
 const pick = (arr) => arr[Math.floor((process.hrtime()[1] / 1e3) % arr.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// --- index: list available routes -------------------------------------------
+app.get('/', (_req, res) => {
+  res.json({
+    app: 'otel-lab',
+    routes: {
+      'GET /hello': 'auto-instrumented, fake 1-200ms work',
+      'GET /slow': 'nested call to /hello (context propagation)',
+      'POST /order': 'custom metrics: counter + histogram + updown',
+      'GET /checkout': 'manual spans: calc-price + odengi-charge (~30% fail)',
+    },
+    grafana: 'http://localhost:3000',
+  });
+});
+
 // --- auto-instrumented routes (no manual code, span comes for free) ---------
 app.get('/hello', async (_req, res) => {
   await wait((process.hrtime()[1] % 200) + 1); // fake work 1..200ms
