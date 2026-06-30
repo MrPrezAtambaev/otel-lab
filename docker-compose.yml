@@ -1,0 +1,16 @@
+services:
+  # All-in-one observability stack: Loki + Grafana + Tempo + Prometheus + OTel Collector
+  lgtm:
+    image: grafana/otel-lgtm:latest
+    container_name: otel-lab-lgtm
+    ports:
+      - '3000:3000' # Grafana UI
+      - '4317:4317' # OTLP gRPC (where the app sends telemetry)
+      - '4318:4318' # OTLP HTTP
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true # no login needed locally
+    volumes:
+      - lgtm-data:/data
+
+volumes:
+  lgtm-data:
